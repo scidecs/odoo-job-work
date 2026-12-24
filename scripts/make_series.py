@@ -18,6 +18,13 @@ if series == "20":  # Odoo 20 replaced ir.model.access and ir.rule with ir.acces
     assert old in text, "security entries not found in the manifest"
     text = text.replace(old, '"security/ir.access.csv",')
     (mod / "security/ir.model.access.csv").unlink(); (mod / "security/ir_rule_data.xml").unlink()
+    icons = {"fa-truck": "local_shipping", "fa-reply": "undo", "fa-file-text-o": "description"}
+    for xml in [*mod.glob("views/*.xml"), *mod.glob("data/*.xml")]:  # Odoo 20 has no Font Awesome
+        body = xml.read_text()
+        for old_icon, new_icon in icons.items():
+            body = body.replace('icon="%s"' % old_icon, 'icon="%s"' % new_icon).replace(">%s<" % old_icon, ">%s<" % new_icon)
+        assert "fa-" not in body, "Font Awesome icon without an Odoo 20 replacement in %s" % xml.name
+        xml.write_text(body)
 else:
     (mod / "security/ir.access.csv").unlink()
 man.write_text(text)
@@ -32,7 +39,9 @@ if series == "17":  # list views were called tree, and env._ and <chatter/> did 
         t = re.sub(r'(<field name="view_mode">)([^<]*)(</field>)', modes, t)
         t = re.sub(r'(\b(?:mode|view_mode)=")([^"]*)(")', modes, t)
         t = re.sub(r'(\bexpr=")([^"]*)(")', lambda m: m.group(1) + re.sub(r"(/)list\b", r"\1tree", m.group(2)) + m.group(3), t)
-        t = re.sub(r"<chatter\b[^>]*/>", '<div class="oe_chatter"><field name="message_follower_ids"/><field name="message_ids"/></div>', t)
+        t = re.sub(r"<chatter\b[^>]*/>", '<div class="oe_chatter">' + ('<field name="message_follower_ids"/><field name="activity_ids"/><field name="message_ids"/>' if f.name == "challan_views.xml" else '<field name="message_follower_ids"/><field name="message_ids"/>') + '</div>', t)
+        # Until 17 a scheduled job stops after "numbercall" runs, one by default.
+        t = re.sub(r'(<field name="interval_type">\w+</field>)', r'\1<field name="numbercall">-1</field>', t)
         t = t.replace('t-name="card"', 't-name="kanban-box"')
         if t != o:
             f.write_text(t)

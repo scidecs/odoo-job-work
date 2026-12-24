@@ -1,3 +1,38 @@
 <?xml version="1.0" encoding="utf-8"?>
 <odoo>
+    <record id="rule_job_work_challan_company" model="ir.rule">
+        <field name="name">job.work.challan multi-company</field>
+        <field name="model_id" ref="model_job_work_challan"/>
+        <field name="domain_force">[('company_id', 'in', company_ids)]</field>
+    </record>
+    <record id="rule_job_work_challan_line_company" model="ir.rule">
+        <field name="name">job.work.challan.line multi-company</field>
+        <field name="model_id" ref="model_job_work_challan_line"/>
+        <field name="domain_force">[('company_id', 'in', company_ids)]</field>
+    </record>
+    <record id="rule_job_work_receipt_company" model="ir.rule">
+        <field name="name">job.work.receipt multi-company</field>
+        <field name="model_id" ref="model_job_work_receipt"/>
+        <field name="domain_force">[('company_id', 'in', company_ids)]</field>
+    </record>
+    <record id="rule_job_work_receipt_line_company" model="ir.rule">
+        <field name="name">job.work.receipt.line multi-company</field>
+        <field name="model_id" ref="model_job_work_receipt_line"/>
+        <field name="domain_force">[('company_id', 'in', company_ids)]</field>
+    </record>
+    <record id="rule_job_work_pending_company" model="ir.rule">
+        <field name="name">job.work.pending multi-company</field>
+        <field name="model_id" ref="model_job_work_pending"/>
+        <field name="domain_force">[('company_id', 'in', company_ids)]</field>
+    </record>
+    <record id="rule_job_work_itc04_company" model="ir.rule">
+        <field name="name">job.work.itc04 multi-company</field>
+        <field name="model_id" ref="model_job_work_itc04"/>
+        <field name="domain_force">[('company_id', 'in', company_ids)]</field>
+    </record>
+    <record id="rule_job_work_itc04_line_company" model="ir.rule">
+        <field name="name">job.work.itc04.line multi-company</field>
+        <field name="model_id" ref="model_job_work_itc04_line"/>
+        <field name="domain_force">[('company_id', 'in', company_ids)]</field>
+    </record>
 </odoo>

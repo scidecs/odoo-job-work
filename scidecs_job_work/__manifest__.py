@@ -5,7 +5,9 @@
     "description": """
 Job Work and ITC-04
 ===================
-Track material at job workers and prepare ITC-04. Free, for Odoo 18, 19 and 20, Community and Enterprise.
+Send goods to job workers on delivery challans, receive them back in parts or as finished products, record loss,
+watch the section 143 time limits, bill the job-work charge and export ITC-04 data to Excel.
+It prepares data for GSTN's offline tool; it does not file the form. Free, for Odoo 18, 19 and 20, Community and Enterprise.
 """,
     "version": "19.0.1.0.0",
     "category": "Inventory/Inventory",
@@ -18,6 +20,13 @@ Track material at job workers and prepare ITC-04. Free, for Odoo 18, 19 and 20, 
     "data": [
         "security/ir.model.access.csv",
         "security/ir_rule_data.xml",
+        "data/job_work_data.xml",
+        "report/challan_report.xml",
+        "views/challan_views.xml",
+        "views/receipt_views.xml",
+        "views/pending_views.xml",
+        "views/itc04_views.xml",
+        "views/settings_views.xml",
         "views/menus.xml",
         "data/scidecs_usage_data.xml",
     ],

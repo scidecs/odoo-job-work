@@ -1,2 +1,32 @@
 id,name,model_id,group_id/id,operation,domain
 access_job_work_usage_settings,job.work.usage.settings,job.work.usage.settings,base.group_system,crud,
+access_job_work_challan_user,job.work.challan user,job.work.challan,stock.group_stock_user,crud,
+access_job_work_challan_billing,job.work.challan billing,job.work.challan,account.group_account_invoice,r,
+access_job_work_challan_auditor,job.work.challan auditor,job.work.challan,account.group_account_readonly,r,
+access_job_work_challan_line_user,job.work.challan.line user,job.work.challan.line,stock.group_stock_user,crud,
+access_job_work_challan_line_billing,job.work.challan.line billing,job.work.challan.line,account.group_account_invoice,r,
+access_job_work_challan_line_auditor,job.work.challan.line auditor,job.work.challan.line,account.group_account_readonly,r,
+access_job_work_receipt_user,job.work.receipt user,job.work.receipt,stock.group_stock_user,crud,
+access_job_work_receipt_billing,job.work.receipt billing,job.work.receipt,account.group_account_invoice,r,
+access_job_work_receipt_auditor,job.work.receipt auditor,job.work.receipt,account.group_account_readonly,r,
+access_job_work_receipt_line_user,job.work.receipt.line user,job.work.receipt.line,stock.group_stock_user,crud,
+access_job_work_receipt_line_billing,job.work.receipt.line billing,job.work.receipt.line,account.group_account_invoice,r,
+access_job_work_receipt_line_auditor,job.work.receipt.line auditor,job.work.receipt.line,account.group_account_readonly,r,
+access_job_work_pending_user,job.work.pending user,job.work.pending,stock.group_stock_user,r,
+access_job_work_pending_billing,job.work.pending billing,job.work.pending,account.group_account_invoice,r,
+access_job_work_pending_auditor,job.work.pending auditor,job.work.pending,account.group_account_readonly,r,
+access_job_work_itc04_manager,job.work.itc04 manager,job.work.itc04,stock.group_stock_manager,crud,
+access_job_work_itc04_billing,job.work.itc04 billing,job.work.itc04,account.group_account_invoice,crud,
+access_job_work_itc04_user,job.work.itc04 user,job.work.itc04,stock.group_stock_user,r,
+access_job_work_itc04_auditor,job.work.itc04 auditor,job.work.itc04,account.group_account_readonly,r,
+access_job_work_itc04_line_manager,job.work.itc04.line manager,job.work.itc04.line,stock.group_stock_manager,crud,
+access_job_work_itc04_line_billing,job.work.itc04.line billing,job.work.itc04.line,account.group_account_invoice,crud,
+access_job_work_itc04_line_user,job.work.itc04.line user,job.work.itc04.line,stock.group_stock_user,r,
+access_job_work_itc04_line_auditor,job.work.itc04.line auditor,job.work.itc04.line,account.group_account_readonly,r,
+rule_job_work_challan_company,job.work.challan multi-company,job.work.challan,,crud,"[('company_id', 'in', company_ids)]"
+rule_job_work_challan_line_company,job.work.challan.line multi-company,job.work.challan.line,,crud,"[('company_id', 'in', company_ids)]"
+rule_job_work_receipt_company,job.work.receipt multi-company,job.work.receipt,,crud,"[('company_id', 'in', company_ids)]"
+rule_job_work_receipt_line_company,job.work.receipt.line multi-company,job.work.receipt.line,,crud,"[('company_id', 'in', company_ids)]"
+rule_job_work_pending_company,job.work.pending multi-company,job.work.pending,,crud,"[('company_id', 'in', company_ids)]"
+rule_job_work_itc04_company,job.work.itc04 multi-company,job.work.itc04,,crud,"[('company_id', 'in', company_ids)]"
+rule_job_work_itc04_line_company,job.work.itc04.line multi-company,job.work.itc04.line,,crud,"[('company_id', 'in', company_ids)]"

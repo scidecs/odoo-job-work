@@ -9,7 +9,7 @@ Send goods to job workers on delivery challans, receive them back in parts or as
 watch the section 143 time limits, bill the job-work charge and export ITC-04 data to Excel.
 It prepares data for GSTN's offline tool; it does not file the form. Free, for Odoo 17, 18, 19 and 20, Community and Enterprise.
 """,
-    "version": "19.0.1.0.0",
+    "version": "19.0.1.0.1",
     "category": "Inventory/Inventory",
     "author": "Scidecs",
     "maintainer": "Scidecs",

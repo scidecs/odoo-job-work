@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <menuitem id="menu_scidecs_job_work_root" name="Job Work" sequence="90"
+              web_icon="scidecs_job_work,static/description/icon.png"/>
+    <menuitem id="menu_job_work_challan" name="Challans" parent="menu_scidecs_job_work_root" action="action_job_work_challan"
+              sequence="10" groups="stock.group_stock_user,account.group_account_invoice,account.group_account_readonly"/>
+    <menuitem id="menu_job_work_receipt" name="Receipts" parent="menu_scidecs_job_work_root" action="action_job_work_receipt"
+              sequence="20" groups="stock.group_stock_user,account.group_account_invoice,account.group_account_readonly"/>
+    <menuitem id="menu_job_work_pending" name="At Job Workers" parent="menu_scidecs_job_work_root" action="action_job_work_pending"
+              sequence="30" groups="stock.group_stock_user,account.group_account_invoice,account.group_account_readonly"/>
+    <menuitem id="menu_job_work_itc04" name="ITC-04" parent="menu_scidecs_job_work_root" action="action_job_work_itc04"
+              sequence="40" groups="stock.group_stock_user,account.group_account_invoice,account.group_account_readonly"/>
+    <menuitem id="menu_job_work_settings" name="Settings" parent="menu_scidecs_job_work_root" action="action_job_work_settings"
+              sequence="90" groups="base.group_system"/>
+</odoo>

@@ -1,0 +1,158 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_job_work_receipt_list" model="ir.ui.view">
+        <field name="name">job.work.receipt.list</field>
+        <field name="model">job.work.receipt</field>
+        <field name="arch" type="xml">
+            <tree decoration-muted="state == 'cancel'">
+                <header>
+                    <button name="action_create_bill" string="Create Vendor Bill" type="object" groups="account.group_account_invoice"/>
+                </header>
+                <field name="name"/>
+                <field name="date"/>
+                <field name="operation"/>
+                <field name="job_worker_id"/>
+                <field name="worker_challan_no" optional="show"/>
+                <field name="currency_id" column_invisible="True"/>
+                <field name="charge_total" sum="Total"/>
+                <field name="bill_id" optional="show"/>
+                <field name="company_id" groups="base.group_multi_company" optional="show"/>
+                <field name="state" widget="badge" decoration-info="state == 'draft'" decoration-success="state == 'done'"/>
+            </tree>
+        </field>
+    </record>
+
+    <record id="view_job_work_receipt_form" model="ir.ui.view">
+        <field name="name">job.work.receipt.form</field>
+        <field name="model">job.work.receipt</field>
+        <field name="arch" type="xml">
+            <form string="Job Work Receipt">
+                <header>
+                    <button name="action_done" string="Confirm" type="object" class="btn-primary" invisible="state != 'draft'"
+                            groups="stock.group_stock_user"/>
+                    <button name="action_fill_pending" string="Add All Pending" type="object"
+                            invisible="state != 'draft' or not job_worker_id" groups="stock.group_stock_user"/>
+                    <button name="action_create_bill" string="Create Vendor Bill" type="object"
+                            invisible="state != 'done' or charge_total == 0 or bill_id" groups="account.group_account_invoice"/>
+                    <button name="action_cancel" string="Cancel" type="object" invisible="state == 'cancel'"
+                            groups="stock.group_stock_user"
+                            confirm="Cancel this receipt? If it was confirmed, the goods go back to the job worker's balance."/>
+                    <field name="state" widget="statusbar" statusbar_visible="draft,done"/>
+                </header>
+                <sheet>
+                    <div class="oe_button_box" name="button_box">
+                        <button name="action_view_pickings" type="object" class="oe_stat_button" icon="fa-truck"
+                                invisible="picking_count == 0" groups="stock.group_stock_user">
+                            <field name="picking_count" widget="statinfo" string="Transfers"/>
+                        </button>
+                        <button name="action_view_bill" type="object" class="oe_stat_button" icon="fa-file-text-o"
+                                invisible="not bill_id" groups="account.group_account_invoice,account.group_account_readonly">
+                            <div class="o_stat_info"><span class="o_stat_text">Vendor Bill</span></div>
+                        </button>
+                    </div>
+                    <div class="oe_title">
+                        <h1><field name="display_name"/></h1>
+                    </div>
+                    <group>
+                        <group>
+                            <field name="operation" widget="radio" readonly="state != 'draft'"/>
+                            <field name="job_worker_id" readonly="state != 'draft'"/>
+                            <field name="worker_gstin" readonly="state != 'draft'" placeholder="Empty if unregistered"/>
+                            <field name="worker_state_id" readonly="state != 'draft'" options="{'no_create': True}"/>
+                            <field name="to_worker_id" invisible="operation != 'forward'" required="operation == 'forward'"
+                                   readonly="state != 'draft'"/>
+                        </group>
+                        <group>
+                            <field name="date" readonly="state != 'draft'"/>
+                            <field name="worker_challan_no" invisible="operation == 'supply'" readonly="state == 'cancel'"/>
+                            <field name="worker_challan_date" invisible="operation == 'supply'" readonly="state == 'cancel'"/>
+                            <field name="customer_id" invisible="operation != 'supply'" required="operation == 'supply'"
+                                   readonly="state != 'draft'"/>
+                            <field name="invoice_number" invisible="operation != 'supply'" required="operation == 'supply'"
+                                   readonly="state == 'cancel'"/>
+                            <field name="invoice_date" invisible="operation != 'supply'" required="operation == 'supply'"
+                                   readonly="state == 'cancel'"/>
+                            <field name="company_id" invisible="1"/>
+                            <field name="company_id" groups="base.group_multi_company" readonly="state != 'draft'"/>
+                            <field name="warehouse_id" groups="stock.group_stock_multi_warehouses" readonly="state != 'draft'"/>
+                            <field name="location_dest_id" invisible="operation != 'receive'" readonly="state != 'draft'"
+                                   groups="stock.group_stock_multi_locations"/>
+                            <field name="bill_id" invisible="1"/>
+                            <field name="charge_total" invisible="1"/>
+                            <field name="currency_id" invisible="1"/>
+                        </group>
+                    </group>
+                    <div class="alert alert-info" role="status" invisible="operation != 'supply' or state != 'draft'">
+                        The goods leave your stock here. Do not deliver them again from a sales order.
+                    </div>
+                    <notebook>
+                        <page string="Goods" name="goods">
+                            <field name="line_ids" readonly="state != 'draft'">
+                                <tree editable="bottom">
+                                    <field name="company_id" column_invisible="True"/>
+                                    <field name="currency_id" column_invisible="True"/>
+                                    <field name="challan_line_id" options="{'no_create': True, 'no_open': True}"
+                                           domain="[('state', '=', 'issued'), ('company_id', '=', parent.company_id), ('qty_pending', '&gt;', 0)]"/>
+                                    <field name="qty_open" column_invisible="parent.state != 'draft'"/>
+                                    <field name="uom_id" groups="uom.group_uom" optional="hide"/>
+                                    <field name="kind"/>
+                                    <field name="product_id" readonly="kind != 'finished'" required="kind == 'finished'"/>
+                                    <field name="lot_name" groups="stock.group_production_lot" readonly="kind != 'finished'"
+                                           optional="show"/>
+                                    <field name="qty_done" readonly="kind == 'component'"/>
+                                    <field name="product_uom_id" groups="uom.group_uom" optional="show"/>
+                                    <field name="qty_used" readonly="kind == 'same'"/>
+                                    <field name="qty_loss"/>
+                                    <field name="nature" optional="hide"/>
+                                    <field name="charge_rate" optional="show"/>
+                                    <field name="charge_amount" optional="show" sum="Total"/>
+                                </tree>
+                            </field>
+                            <p class="text-muted" invisible="state != 'draft'">
+                                Material used plus loss is taken off the challan. If several materials went into one finished
+                                product, enter the product on one line and mark the others "Used in a product on another line".
+                            </p>
+                        </page>
+                        <page string="Notes" name="notes">
+                            <field name="note" placeholder="Internal notes"/>
+                        </page>
+                    </notebook>
+                </sheet>
+                <div class="oe_chatter"><field name="message_follower_ids"/><field name="message_ids"/></div>
+            </form>
+        </field>
+    </record>
+
+    <record id="view_job_work_receipt_search" model="ir.ui.view">
+        <field name="name">job.work.receipt.search</field>
+        <field name="model">job.work.receipt</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="name" filter_domain="['|', ('name', 'ilike', self), ('worker_challan_no', 'ilike', self)]"/>
+                <field name="job_worker_id"/>
+                <field name="line_ids" string="Challan" filter_domain="[('line_ids.challan_line_id.challan_id.name', 'ilike', self)]"/>
+                <filter name="draft" string="Draft" domain="[('state', '=', 'draft')]"/>
+                <filter name="done" string="Done" domain="[('state', '=', 'done')]"/>
+                <filter name="to_bill" string="Charge Not Billed" groups="account.group_account_invoice"
+                        domain="[('state', '=', 'done'), ('charge_total', '&gt;', 0), ('bill_id', '=', False)]"/>
+                <separator/>
+                <filter name="date" string="Date" date="date"/>
+                <group>
+                    <filter name="by_worker" string="Job Worker" context="{'group_by': 'job_worker_id'}"/>
+                    <filter name="by_operation" string="What Happened" context="{'group_by': 'operation'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <record id="action_job_work_receipt" model="ir.actions.act_window">
+        <field name="name">Receipts</field>
+        <field name="res_model">job.work.receipt</field>
+        <field name="view_mode">tree,form</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">Record what came back from a job worker</p>
+            <p>Open a challan and press Receive Back, or press New here, choose the job worker and add all pending goods.
+               Partial returns, finished products, loss and waste, and direct supply to a customer are all entered here.</p>
+        </field>
+    </record>
+</odoo>

@@ -1,0 +1,25 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_job_work_usage_settings,job.work.usage.settings,model_job_work_usage_settings,base.group_system,1,1,1,1
+access_job_work_challan_user,job.work.challan user,model_job_work_challan,stock.group_stock_user,1,1,1,1
+access_job_work_challan_billing,job.work.challan billing,model_job_work_challan,account.group_account_invoice,1,0,0,0
+access_job_work_challan_auditor,job.work.challan auditor,model_job_work_challan,account.group_account_readonly,1,0,0,0
+access_job_work_challan_line_user,job.work.challan.line user,model_job_work_challan_line,stock.group_stock_user,1,1,1,1
+access_job_work_challan_line_billing,job.work.challan.line billing,model_job_work_challan_line,account.group_account_invoice,1,0,0,0
+access_job_work_challan_line_auditor,job.work.challan.line auditor,model_job_work_challan_line,account.group_account_readonly,1,0,0,0
+access_job_work_receipt_user,job.work.receipt user,model_job_work_receipt,stock.group_stock_user,1,1,1,1
+access_job_work_receipt_billing,job.work.receipt billing,model_job_work_receipt,account.group_account_invoice,1,0,0,0
+access_job_work_receipt_auditor,job.work.receipt auditor,model_job_work_receipt,account.group_account_readonly,1,0,0,0
+access_job_work_receipt_line_user,job.work.receipt.line user,model_job_work_receipt_line,stock.group_stock_user,1,1,1,1
+access_job_work_receipt_line_billing,job.work.receipt.line billing,model_job_work_receipt_line,account.group_account_invoice,1,0,0,0
+access_job_work_receipt_line_auditor,job.work.receipt.line auditor,model_job_work_receipt_line,account.group_account_readonly,1,0,0,0
+access_job_work_pending_user,job.work.pending user,model_job_work_pending,stock.group_stock_user,1,0,0,0
+access_job_work_pending_billing,job.work.pending billing,model_job_work_pending,account.group_account_invoice,1,0,0,0
+access_job_work_pending_auditor,job.work.pending auditor,model_job_work_pending,account.group_account_readonly,1,0,0,0
+access_job_work_itc04_manager,job.work.itc04 manager,model_job_work_itc04,stock.group_stock_manager,1,1,1,1
+access_job_work_itc04_billing,job.work.itc04 billing,model_job_work_itc04,account.group_account_invoice,1,1,1,1
+access_job_work_itc04_user,job.work.itc04 user,model_job_work_itc04,stock.group_stock_user,1,0,0,0
+access_job_work_itc04_auditor,job.work.itc04 auditor,model_job_work_itc04,account.group_account_readonly,1,0,0,0
+access_job_work_itc04_line_manager,job.work.itc04.line manager,model_job_work_itc04_line,stock.group_stock_manager,1,1,1,1
+access_job_work_itc04_line_billing,job.work.itc04.line billing,model_job_work_itc04_line,account.group_account_invoice,1,1,1,1
+access_job_work_itc04_line_user,job.work.itc04.line user,model_job_work_itc04_line,stock.group_stock_user,1,0,0,0
+access_job_work_itc04_line_auditor,job.work.itc04.line auditor,model_job_work_itc04_line,account.group_account_readonly,1,0,0,0

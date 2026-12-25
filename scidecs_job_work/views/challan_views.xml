@@ -1,0 +1,172 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_job_work_challan_list" model="ir.ui.view">
+        <field name="name">job.work.challan.list</field>
+        <field name="model">job.work.challan</field>
+        <field name="arch" type="xml">
+            <tree decoration-danger="limit_state == 'over'" decoration-warning="limit_state == 'soon'"
+                  decoration-muted="state == 'cancel'">
+                <field name="name"/>
+                <field name="date"/>
+                <field name="job_worker_id"/>
+                <field name="nature"/>
+                <field name="amount_total" sum="Total"/>
+                <field name="currency_id" column_invisible="True"/>
+                <field name="limit_date"/>
+                <field name="limit_state" widget="badge" decoration-danger="limit_state == 'over'"
+                       decoration-warning="limit_state == 'soon'" decoration-success="limit_state == 'ok'"
+                       invisible="state != 'issued'"/>
+                <field name="activity_ids" widget="list_activity" optional="hide"/>
+                <field name="company_id" groups="base.group_multi_company" optional="show"/>
+                <field name="state" widget="badge" decoration-info="state == 'issued'" decoration-success="state == 'done'"/>
+            </tree>
+        </field>
+    </record>
+
+    <record id="view_job_work_challan_form" model="ir.ui.view">
+        <field name="name">job.work.challan.form</field>
+        <field name="model">job.work.challan</field>
+        <field name="arch" type="xml">
+            <form string="Job Work Challan">
+                <header>
+                    <button name="action_issue" string="Issue Challan" type="object" class="btn-primary" invisible="state != 'draft'"
+                            groups="stock.group_stock_user"/>
+                    <button name="action_receive" string="Receive Back" type="object" class="btn-primary" invisible="state != 'issued'"
+                            groups="stock.group_stock_user"/>
+                    <button name="action_print" string="Print Challan" type="object" invisible="state not in ('issued', 'done')"/>
+                    <button name="action_cancel" string="Cancel" type="object" invisible="state not in ('draft', 'issued')"
+                            groups="stock.group_stock_user"
+                            confirm="Cancel this challan? If it was issued, the goods go back to the stock they were taken from."/>
+                    <field name="state" widget="statusbar" statusbar_visible="draft,issued,done"/>
+                </header>
+                <div class="alert alert-danger mb-0" role="alert" invisible="limit_state != 'over'">
+                    The time limit passed on <field name="limit_date" class="oe_inline" readonly="1"/> and goods are still out.
+                    Section 143 treats them as supplied on the day they were sent. Talk to your tax adviser.
+                </div>
+                <div class="alert alert-warning mb-0" role="alert" invisible="limit_state != 'soon'">
+                    Goods on this challan must be back or supplied by <field name="limit_date" class="oe_inline" readonly="1"/>.
+                </div>
+                <sheet>
+                    <div class="oe_button_box" name="button_box">
+                        <button name="action_view_receipts" type="object" class="oe_stat_button" icon="fa-reply"
+                                invisible="receipt_count == 0">
+                            <field name="receipt_count" widget="statinfo" string="Receipts"/>
+                        </button>
+                        <button name="action_view_pickings" type="object" class="oe_stat_button" icon="fa-truck"
+                                invisible="picking_count == 0" groups="stock.group_stock_user">
+                            <field name="picking_count" widget="statinfo" string="Transfers"/>
+                        </button>
+                    </div>
+                    <div class="oe_title">
+                        <label for="name"/>
+                        <h1><field name="name" placeholder="Numbered on issue" readonly="state != 'draft'"/></h1>
+                    </div>
+                    <group>
+                        <group>
+                            <field name="job_worker_id" readonly="state != 'draft'" context="{'show_address': 1}"
+                                   options="{'always_reload': True}"/>
+                            <field name="worker_gstin" readonly="state != 'draft'" placeholder="Empty if unregistered"/>
+                            <field name="worker_state_id" readonly="state != 'draft'" options="{'no_create': True}"/>
+                            <field name="worker_sez" readonly="state != 'draft'"/>
+                            <field name="nature" readonly="state != 'draft'" placeholder="Dyeing, machining, heat treatment..."/>
+                        </group>
+                        <group>
+                            <field name="date" readonly="state != 'draft'"/>
+                            <field name="company_id" invisible="1"/>
+                            <field name="company_id" groups="base.group_multi_company" readonly="state != 'draft'"/>
+                            <field name="warehouse_id" groups="stock.group_stock_multi_warehouses" readonly="state != 'draft'"/>
+                            <field name="source_location_id" groups="stock.group_stock_multi_locations" readonly="state != 'draft'"/>
+                            <field name="direct_dispatch" readonly="state != 'draft'"/>
+                            <field name="worker_received_date" invisible="not direct_dispatch" required="direct_dispatch"
+                                   readonly="state != 'draft'"/>
+                            <field name="user_id" widget="many2one_avatar_user"/>
+                            <field name="is_interstate" invisible="1"/>
+                            <field name="limit_state" invisible="1"/>
+                            <field name="currency_id" invisible="1"/>
+                        </group>
+                    </group>
+                    <notebook>
+                        <page string="Goods" name="goods">
+                            <field name="line_ids" context="{'default_company_id': company_id}"
+                                   options="{'create': [('state', '=', 'draft')], 'delete': [('state', '=', 'draft')]}">
+                                <tree editable="bottom" decoration-muted="state == 'done' or (state != 'draft' and qty_pending == 0)">
+                                    <field name="sequence" widget="handle"/>
+                                    <field name="state" column_invisible="True"/>
+                                    <field name="tracking" column_invisible="True"/>
+                                    <field name="company_id" column_invisible="True"/>
+                                    <field name="currency_id" column_invisible="True"/>
+                                    <field name="product_id" readonly="state not in (False, 'draft')"/>
+                                    <field name="lot_id" readonly="state not in (False, 'draft') or tracking not in ('lot', 'serial')"
+                                           required="tracking in ('lot', 'serial')" groups="stock.group_production_lot"
+                                           options="{'no_create': True}"/>
+                                    <field name="description" optional="hide" readonly="state not in (False, 'draft')"/>
+                                    <field name="goods_type" readonly="state not in (False, 'draft')"/>
+                                    <field name="hsn_code" optional="show" readonly="state not in (False, 'draft')"/>
+                                    <field name="quantity" readonly="state not in (False, 'draft')"/>
+                                    <field name="uom_id" groups="uom.group_uom" readonly="1"/>
+                                    <field name="taxable_value" sum="Total" readonly="state not in (False, 'draft')"/>
+                                    <field name="gst_rate" optional="show" readonly="state not in (False, 'draft')"/>
+                                    <field name="cess" optional="hide" readonly="state not in (False, 'draft')"/>
+                                    <field name="charge_rate" optional="show"/>
+                                    <field name="qty_back" column_invisible="parent.state == 'draft'"/>
+                                    <field name="qty_lost" column_invisible="parent.state == 'draft'"/>
+                                    <field name="qty_pending" column_invisible="parent.state == 'draft'"
+                                           decoration-bf="qty_pending &gt; 0"/>
+                                    <field name="limit_date" optional="show"/>
+                                    <field name="extended_until" optional="hide"/>
+                                </tree>
+                            </field>
+                            <group class="oe_subtotal_footer">
+                                <field name="amount_total"/>
+                            </group>
+                        </page>
+                        <page string="Transport &amp; Notes" name="transport">
+                            <group>
+                                <field name="vehicle_no"/>
+                                <field name="eway_bill_no"/>
+                                <field name="note"/>
+                            </group>
+                        </page>
+                    </notebook>
+                </sheet>
+                <div class="oe_chatter"><field name="message_follower_ids"/><field name="activity_ids"/><field name="message_ids"/></div>
+            </form>
+        </field>
+    </record>
+
+    <record id="view_job_work_challan_search" model="ir.ui.view">
+        <field name="name">job.work.challan.search</field>
+        <field name="model">job.work.challan</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="name"/>
+                <field name="job_worker_id"/>
+                <field name="nature"/>
+                <field name="line_ids" string="Product" filter_domain="[('line_ids.product_id', 'ilike', self)]"/>
+                <filter name="draft" string="Draft" domain="[('state', '=', 'draft')]"/>
+                <filter name="issued" string="At Job Worker" domain="[('state', '=', 'issued')]"/>
+                <filter name="done" string="Settled" domain="[('state', '=', 'done')]"/>
+                <separator/>
+                <filter name="overdue" string="Overdue" domain="[('state', '=', 'issued'), ('limit_date', '&lt;', context_today().strftime('%Y-%m-%d'))]"/>
+                <separator/>
+                <filter name="date" string="Challan Date" date="date"/>
+                <group>
+                    <filter name="by_worker" string="Job Worker" context="{'group_by': 'job_worker_id'}"/>
+                    <filter name="by_state" string="Status" context="{'group_by': 'state'}"/>
+                    <filter name="by_month" string="Challan Date" context="{'group_by': 'date'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <record id="action_job_work_challan" model="ir.actions.act_window">
+        <field name="name">Challans</field>
+        <field name="res_model">job.work.challan</field>
+        <field name="view_mode">tree,form</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">Send goods to a job worker</p>
+            <p>Press New, choose the job worker and the goods, and issue the challan. Stock moves to the job worker,
+               the challan prints in three copies, and the one-year or three-year limit starts counting.</p>
+        </field>
+    </record>
+</odoo>

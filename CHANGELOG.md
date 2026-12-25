@@ -1,5 +1,13 @@
 # Changelog
 
+## 1.0.1 (December 2026)
+
+- Clearer lists: job workers, products, references and ITC-04 checks are no longer cut off, and some columns have shorter names.
+- ITC-04 rows show the taxable value only for goods sent and the loss only for goods back. The Excel file is unchanged.
+- After an install or upgrade from Apps, an administrator can leave an email or phone number for update alerts and set-up
+  help. It is asked once and can be skipped.
+- New store page with every feature, who can do what, and the contents of the Excel file.
+
 ## 1.0.0 (December 2026)
 
 First release for Odoo 17, 18, 19 and 20.

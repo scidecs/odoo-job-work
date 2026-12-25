@@ -1,0 +1,97 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="action_report_challan" model="ir.actions.report">
+        <field name="name">Delivery Challan (3 copies)</field>
+        <field name="model">job.work.challan</field>
+        <field name="report_type">qweb-pdf</field>
+        <field name="report_name">scidecs_job_work.report_challan</field>
+        <field name="print_report_name">'Challan - %s' % (object.name or 'draft').replace('/', '-')</field>
+        <field name="binding_model_id" ref="model_job_work_challan"/>
+        <field name="binding_type">report</field>
+    </record>
+
+    <!-- _display_address(True): without the name. The argument has another name in Odoo 20. -->
+    <template id="report_challan_page">
+        <t t-set="o" t-value="doc"/>
+        <t t-call="web.external_layout">
+            <div class="page">
+                <div class="text-end"><strong t-out="copy"/></div>
+                <h2 class="mt-2">
+                    <t t-if="doc.state == 'draft'">DRAFT </t><t t-if="doc.state == 'cancel'">CANCELLED </t>Delivery Challan <span t-out="doc.name or ''"/>
+                </h2>
+                <p>For job work under section 143 of the CGST Act, 2017. Not a supply; no tax is charged on this challan.</p>
+                <table class="table table-sm table-borderless">
+                    <tr>
+                        <td style="width:50%">
+                            <strong>Consigner</strong><br/>
+                            <span t-out="doc.company_id.name"/><br/>
+                            <span t-out="'\n'.join(l for l in doc.company_id.partner_id._display_address(True).split('\n') if l.strip())" style="white-space:pre-line"/><br/>
+                            GSTIN: <span t-out="doc.company_id.vat or 'Not registered'"/>
+                        </td>
+                        <td style="width:50%">
+                            <strong>Consignee (job worker)</strong><br/>
+                            <span t-out="doc.job_worker_id.display_name"/><br/>
+                            <span t-out="'\n'.join(l for l in doc.job_worker_id._display_address(True).split('\n') if l.strip())" style="white-space:pre-line"/><br/>
+                            GSTIN: <span t-out="doc.worker_gstin or 'Not registered'"/>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td>
+                            Challan number: <strong t-out="doc.name or ''"/><br/>
+                            Challan date: <strong t-field="doc.date" t-options="{'format': 'dd-MM-yyyy'}"/><br/>
+                            Nature of job work: <span t-out="doc.nature"/>
+                        </td>
+                        <td>
+                            <t t-if="doc.is_interstate and doc.worker_state_id">Place of supply: <span t-out="doc.worker_state_id.name"/><br/></t>
+                            <t t-if="doc.vehicle_no">Vehicle / transport: <span t-out="doc.vehicle_no"/><br/></t>
+                            <t t-if="doc.eway_bill_no">E-way bill: <span t-out="doc.eway_bill_no"/><br/></t>
+                            <t t-if="doc.direct_dispatch">Sent directly by the vendor</t>
+                        </td>
+                    </tr>
+                </table>
+                <table class="table table-sm table-bordered">
+                    <thead>
+                        <tr>
+                            <th style="width:5%">#</th><th style="width:29%">Description</th><th style="width:10%">HSN</th><th style="width:13%">Type</th><th class="text-end">Quantity</th>
+                            <th class="text-end">Taxable value</th><th>Return by</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr t-foreach="doc.line_ids" t-as="line">
+                            <td t-out="line_index + 1"/>
+                            <td><span t-out="line.description or line.product_id.name"/>
+                                <t t-if="line.lot_id"><br/>Lot / serial: <span t-out="line.lot_id.name"/></t></td>
+                            <td t-out="line.hsn_code or ''"/>
+                            <td><t t-if="line.goods_type == 'input'">Inputs</t><t t-elif="line.goods_type == 'capital'">Capital goods</t><t t-else="">Moulds / tools</t></td>
+                            <td class="text-end"><span t-field="line.quantity"/> <span t-out="line.uom_id.name"/></td>
+                            <td class="text-end"><span t-field="line.taxable_value"/></td>
+                            <td><span t-if="line.limit_date" t-field="line.limit_date" t-options="{'format': 'dd-MM-yyyy'}"/></td>
+                        </tr>
+                        <tr>
+                            <td colspan="5" class="text-end"><strong>Total</strong></td>
+                            <td class="text-end"><strong t-field="doc.amount_total"/></td>
+                            <td/>
+                        </tr>
+                    </tbody>
+                </table>
+                <p t-if="doc.note"><strong>Instructions:</strong> <span t-out="doc.note" style="white-space:pre-line"/></p>
+                <table class="table table-borderless mt-5">
+                    <tr>
+                        <td style="width:50%">Received by (name, signature, date)</td>
+                        <td style="width:50%" class="text-end">For <span t-out="doc.company_id.name"/><br/><br/><br/>Authorised signatory</td>
+                    </tr>
+                </table>
+            </div>
+        </t>
+    </template>
+
+    <template id="report_challan">
+        <t t-call="web.html_container">
+            <t t-foreach="docs" t-as="doc">
+                <t t-foreach="['ORIGINAL FOR CONSIGNEE', 'DUPLICATE FOR TRANSPORTER', 'TRIPLICATE FOR CONSIGNER']" t-as="copy">
+                    <t t-call="scidecs_job_work.report_challan_page"/>
+                </t>
+            </t>
+        </t>
+    </template>
+</odoo>

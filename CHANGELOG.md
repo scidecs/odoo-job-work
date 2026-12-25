@@ -2,7 +2,7 @@
 
 ## 1.0.0 (December 2026)
 
-First release for Odoo 18, 19 and 20.
+First release for Odoo 17, 18, 19 and 20.
 
 - Delivery challans to job workers with real stock moves, own number series per financial year and a three-copy print.
 - Receipts: part returns, finished products, several materials in one product, loss and waste, supply from the job worker's

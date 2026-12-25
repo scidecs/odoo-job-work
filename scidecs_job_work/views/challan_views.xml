@@ -81,12 +81,14 @@
                                    readonly="state != 'draft'"/>
                             <field name="user_id" widget="many2one_avatar_user"/>
                             <field name="is_interstate" invisible="1"/>
+                            <field name="limit_state" invisible="1"/>
                             <field name="currency_id" invisible="1"/>
                         </group>
                     </group>
                     <notebook>
                         <page string="Goods" name="goods">
-                            <field name="line_ids" context="{'default_company_id': company_id}">
+                            <field name="line_ids" context="{'default_company_id': company_id}"
+                                   options="{'create': [('state', '=', 'draft')], 'delete': [('state', '=', 'draft')]}">
                                 <list editable="bottom" decoration-muted="state == 'done' or (state != 'draft' and qty_pending == 0)">
                                     <field name="sequence" widget="handle"/>
                                     <field name="state" column_invisible="True"/>
@@ -94,7 +96,7 @@
                                     <field name="company_id" column_invisible="True"/>
                                     <field name="currency_id" column_invisible="True"/>
                                     <field name="product_id" readonly="state not in (False, 'draft')"/>
-                                    <field name="lot_id" readonly="state not in (False, 'draft') or tracking == 'none'"
+                                    <field name="lot_id" readonly="state not in (False, 'draft') or tracking not in ('lot', 'serial')"
                                            required="tracking in ('lot', 'serial')" groups="stock.group_production_lot"
                                            options="{'no_create': True}"/>
                                     <field name="description" optional="hide" readonly="state not in (False, 'draft')"/>

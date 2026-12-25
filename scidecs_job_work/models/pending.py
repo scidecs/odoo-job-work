@@ -24,7 +24,7 @@ class JobWorkPending(models.Model):
     lot_id = fields.Many2one("stock.lot", string="Lot / Serial", readonly=True)
     goods_type = fields.Selection(GOODS_TYPES, readonly=True)
     sent_date = fields.Date(readonly=True)
-    quantity = fields.Float(string="Pending Quantity", readonly=True, digits=UOM_DIGITS)
+    quantity = fields.Float(string="Pending Quantity", readonly=True, digits=UOM_DIGITS, **aggregate(None))
     uom_id = fields.Many2one("uom.uom", string="Unit", readonly=True)
     value = fields.Monetary(string="Pending Value", readonly=True)
     limit_date = fields.Date(string="Return By", readonly=True)

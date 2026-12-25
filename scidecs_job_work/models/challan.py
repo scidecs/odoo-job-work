@@ -420,7 +420,7 @@ class JobWorkChallanLine(models.Model):
             if not is_storable(product):
                 raise UserError(self.env._("Turn on Track Inventory for %s first. Its quantity at the job worker cannot be "
                                            "followed otherwise.", product.display_name))
-            if product.tracking != "none" and not line.lot_id:
+            if product.tracking in ("lot", "serial") and not line.lot_id:
                 raise UserError(self.env._("Choose the lot or serial number of %s. Use one line per lot.", product.display_name))
             if product.tracking == "serial" and line.quantity != 1:
                 raise UserError(self.env._("%s is tracked by serial number: use one line of quantity 1 per serial number.",

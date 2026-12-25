@@ -5,21 +5,21 @@
         <field name="model">job.work.itc04.line</field>
         <field name="arch" type="xml">
             <list create="0" edit="0" delete="0" decoration-warning="issue">
-                <field name="table_code" optional="show"/>
+                <field name="table_code" width="110px"/>
                 <field name="partner_id"/>
-                <field name="worker_gstin"/>
+                <field name="worker_gstin" optional="hide"/>
                 <field name="worker_state" optional="hide"/>
-                <field name="challan_no"/>
+                <field name="challan_no" width="125px"/>
                 <field name="challan_date"/>
                 <field name="document_no" optional="show"/>
                 <field name="document_date" optional="hide"/>
                 <field name="description"/>
-                <field name="uqc"/>
+                <field name="uqc" optional="show"/>
                 <field name="quantity"/>
                 <field name="currency_id" column_invisible="True"/>
                 <field name="taxable_value" optional="show"/>
                 <field name="loss_quantity" optional="show"/>
-                <field name="issue"/>
+                <field name="issue" width="260px"/>
             </list>
         </field>
     </record>
@@ -72,7 +72,7 @@
                     <div class="oe_title"><h1><field name="display_name"/></h1></div>
                     <group>
                         <group>
-                            <field name="year" options="{'format': false}" readonly="state != 'draft'"/>
+                            <field name="year" options="{'enable_formatting': false}" readonly="state != 'draft'"/>
                             <field name="period" readonly="state != 'draft'"/>
                             <field name="company_id" invisible="1"/>
                             <field name="company_id" groups="base.group_multi_company" readonly="state != 'draft'"/>

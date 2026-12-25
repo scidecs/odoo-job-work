@@ -23,6 +23,10 @@ if series == "20":  # Odoo 20 replaced ir.model.access and ir.rule with ir.acces
         body = xml.read_text()
         for old_icon, new_icon in icons.items():
             body = body.replace('icon="%s"' % old_icon, 'icon="%s"' % new_icon).replace(">%s<" % old_icon, ">%s<" % new_icon)
+        # Conditions for adding and removing lines became attributes of the field.
+        body = body.replace("""options="{'create': [('state', '=', 'draft')], 'delete': [('state', '=', 'draft')]}\"""",
+                            """create="state == 'draft'" delete="state == 'draft'\"""")
+        assert "'create': [" not in body
         assert "fa-" not in body, "Font Awesome icon without an Odoo 20 replacement in %s" % xml.name
         xml.write_text(body)
 else:

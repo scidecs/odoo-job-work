@@ -13,10 +13,10 @@ from . import gst
 from .compat import sql_constraints
 
 TABLES = [
-    ("4", "Table 4: goods sent for job work"),
-    ("5A", "Table 5A: received back from the same job worker"),
-    ("5B", "Table 5B: received back from another job worker"),
-    ("5C", "Table 5C: supplied from the job worker's premises"),
+    ("4", "4: sent"),
+    ("5A", "5A: back"),
+    ("5B", "5B: back from another"),
+    ("5C", "5C: supplied"),
 ]
 # Column headings as in GSTN's ITC-04 offline tool manual (v2.11); tax columns as in FORM GST ITC-04.
 HEAD_4 = ["GSTIN of Job Worker (JW)", "State (in case of unregistered JW)", "Job Worker's Type", "Challan Number",

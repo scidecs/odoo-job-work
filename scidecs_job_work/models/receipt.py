@@ -370,7 +370,7 @@ class JobWorkReceiptLine(models.Model):
                     raise UserError(env._("%s: enter the finished quantity and the material used for it.", name))
                 if product.type not in STOCK_PRODUCT_TYPES:
                     raise UserError(env._("%s is not a stockable product.", product.display_name))
-                if product.tracking != "none" and not (line.lot_name or "").strip():
+                if product.tracking in ("lot", "serial") and not (line.lot_name or "").strip():
                     raise UserError(env._("Enter the new lot or serial number of %s.", product.display_name))
                 if product.tracking == "serial" and line.qty_done != 1:
                     raise UserError(env._("%s is tracked by serial number: use one line of quantity 1 per serial number.",
@@ -386,7 +386,7 @@ class JobWorkReceiptLine(models.Model):
     def _new_lot(self):
         self.ensure_one()
         product, name = self.product_id, (self.lot_name or "").strip()
-        if self.kind != "finished" or product.tracking == "none":
+        if self.kind != "finished" or product.tracking not in ("lot", "serial"):
             return self.env["stock.lot"]
         lot = self.env["stock.lot"].search([
             ("name", "=", name), ("product_id", "=", product.id), ("company_id", "in", [False, self.company_id.id])], limit=1)

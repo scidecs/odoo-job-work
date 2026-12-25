@@ -78,6 +78,7 @@
                             <field name="location_dest_id" invisible="operation != 'receive'" readonly="state != 'draft'"
                                    groups="stock.group_stock_multi_locations"/>
                             <field name="bill_id" invisible="1"/>
+                            <field name="charge_total" invisible="1"/>
                             <field name="currency_id" invisible="1"/>
                         </group>
                     </group>

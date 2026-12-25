@@ -1,6 +1,6 @@
 # Job Work and ITC-04
 
-Track material at job workers and prepare ITC-04. Free, LGPL-3, for Odoo 18, 19 and 20, Community and Enterprise.
+Track material at job workers and prepare ITC-04. Free, LGPL-3, for Odoo 17, 18, 19 and 20, Community and Enterprise.
 Published by [Scidecs](https://www.scidecs.com).
 
 **It prepares data. It does not file ITC-04 and it is not tax advice.** Have the figures checked by your tax adviser.
@@ -21,7 +21,7 @@ The manufacturing app is not needed. It can be installed alongside; job-work goo
 ## Install
 
 1. Copy `scidecs_job_work` into your addons folder, restart Odoo, update the apps list and install *Job Work and ITC-04*.
-   The `main` branch is in Odoo 19 form; `python3 scripts/make_series.py <18|19|20> <folder>` writes the form each version needs.
+   The `main` branch is in Odoo 19 form; `python3 scripts/make_series.py <17|18|19|20> <folder>` writes the form each version needs.
 2. Open *Job Work > Settings*: how often you file, days of warning, challan prefix, service for vendor bills.
 3. Fill in your company's GSTIN and state, and the GSTIN (or state, if unregistered) of each job worker.
 
@@ -57,6 +57,7 @@ Choices we made where the sources leave room:
 
 ## Limits
 
+- The printed challan was checked in the browser, not as a PDF made on a normal Odoo server. Print one before you rely on it.
 - Not tested by uploading to the GST portal or by running GSTN's Excel tool. Compare the headings before you copy rows.
 - No JSON file and no filing. No e-way bill or e-invoice; you can note the e-way bill number on the challan.
 - One GSTIN per Odoo company. Quantities are in the product's own unit of measure. Track Inventory must be on.

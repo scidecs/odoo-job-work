@@ -15,7 +15,7 @@ from .compat import sql_constraints
 TABLES = [
     ("4", "4: sent"),
     ("5A", "5A: back"),
-    ("5B", "5B: back from another"),
+    ("5B", "5B: from other"),
     ("5C", "5C: supplied"),
 ]
 # Column headings as in GSTN's ITC-04 offline tool manual (v2.11); tax columns as in FORM GST ITC-04.
@@ -51,7 +51,7 @@ class JobWorkItc04(models.Model):
     date_to = fields.Date(compute="_compute_dates", store=True)
     due_date = fields.Date(compute="_compute_dates", store=True,
                            help="25th of the month after the period, rule 45(3). Check gst.gov.in for any extension.")
-    state = fields.Selection([("draft", "To file"), ("filed", "Filed")], default="draft", required=True, readonly=True,
+    state = fields.Selection([("draft", "To file"), ("filed", "Filed")], string="Status", default="draft", required=True, readonly=True,
                              copy=False, tracking=True)
     arn = fields.Char(string="ARN", copy=False, tracking=True, help="Acknowledgement number from the GST portal.")
     prepared_on = fields.Datetime(readonly=True, copy=False)
@@ -339,7 +339,7 @@ class JobWorkItc04Line(models.Model):
     worker_type = fields.Char()
     challan_no = fields.Char(string="Challan No.")
     challan_date = fields.Date()
-    document_no = fields.Char(string="Their Challan / Your Invoice")
+    document_no = fields.Char(string="Return / Invoice No.")
     document_date = fields.Date()
     nature = fields.Char()
     goods_type = fields.Char()

@@ -24,7 +24,7 @@
                     <block title="Challans" name="job_work_challans">
                         <setting string="Alert before the time limit" company_dependent="1"
                                  help="The responsible person gets a to-do this many days before goods are due, and again when the limit passes.">
-                            <field name="job_work_alert_days" class="oe_inline"/> days
+                            <div class="d-flex align-items-baseline gap-2"><field name="job_work_alert_days" class="oe_inline"/><span>days</span></div>
                         </setting>
                         <setting string="Number prefix" company_dependent="1" help="JW gives JW/26-27/00001. Numbering restarts every April.">
                             <field name="job_work_prefix"/>

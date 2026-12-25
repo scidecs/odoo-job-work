@@ -95,17 +95,17 @@
                                     <field name="tracking" column_invisible="True"/>
                                     <field name="company_id" column_invisible="True"/>
                                     <field name="currency_id" column_invisible="True"/>
-                                    <field name="product_id" readonly="state not in (False, 'draft')"/>
+                                    <field name="product_id" width="110px" readonly="state not in (False, 'draft')"/>
                                     <field name="lot_id" readonly="state not in (False, 'draft') or tracking not in ('lot', 'serial')"
                                            required="tracking in ('lot', 'serial')" groups="stock.group_production_lot"
                                            options="{'no_create': True}"/>
                                     <field name="description" optional="hide" readonly="state not in (False, 'draft')"/>
-                                    <field name="goods_type" readonly="state not in (False, 'draft')"/>
-                                    <field name="hsn_code" optional="show" readonly="state not in (False, 'draft')"/>
+                                    <field name="goods_type" width="110px" readonly="state not in (False, 'draft')"/>
+                                    <field name="hsn_code" optional="show" width="55px" readonly="state not in (False, 'draft')"/>
                                     <field name="quantity" readonly="state not in (False, 'draft')"/>
-                                    <field name="uom_id" groups="uom.group_uom" readonly="1"/>
+                                    <field name="uom_id" groups="uom.group_uom" readonly="1" width="50px"/>
                                     <field name="taxable_value" sum="Total" readonly="state not in (False, 'draft')"/>
-                                    <field name="gst_rate" optional="show" readonly="state not in (False, 'draft')"/>
+                                    <field name="gst_rate" optional="show" width="55px" options="{'hide_trailing_zeros': True}" readonly="state not in (False, 'draft')"/>
                                     <field name="cess" optional="hide" readonly="state not in (False, 'draft')"/>
                                     <field name="charge_rate" optional="show"/>
                                     <field name="qty_back" column_invisible="parent.state == 'draft'"/>
@@ -116,9 +116,6 @@
                                     <field name="extended_until" optional="hide"/>
                                 </tree>
                             </field>
-                            <group class="oe_subtotal_footer">
-                                <field name="amount_total"/>
-                            </group>
                         </page>
                         <page string="Transport &amp; Notes" name="transport">
                             <group>

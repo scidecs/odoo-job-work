@@ -8,13 +8,13 @@
                 <header>
                     <button name="action_create_bill" string="Create Vendor Bill" type="object" groups="account.group_account_invoice"/>
                 </header>
-                <field name="name"/>
-                <field name="date"/>
+                <field name="name" width="140px"/>
+                <field name="date" width="85px"/>
                 <field name="operation"/>
-                <field name="job_worker_id"/>
-                <field name="worker_challan_no" optional="show"/>
+                <field name="job_worker_id" width="160px"/>
+                <field name="worker_challan_no" string="Their Challan No." optional="show"/>
                 <field name="currency_id" column_invisible="True"/>
-                <field name="charge_total" sum="Total"/>
+                <field name="charge_total" string="Charge" sum="Total"/>
                 <field name="bill_id" optional="show"/>
                 <field name="company_id" groups="base.group_multi_company" optional="show"/>
                 <field name="state" widget="badge" decoration-info="state == 'draft'" decoration-success="state == 'done'"/>
@@ -91,26 +91,26 @@
                                 <tree editable="bottom">
                                     <field name="company_id" column_invisible="True"/>
                                     <field name="currency_id" column_invisible="True"/>
-                                    <field name="challan_line_id" options="{'no_create': True, 'no_open': True}"
+                                    <field name="challan_line_id" width="215px" options="{'no_create': True, 'no_open': True}"
                                            domain="[('state', '=', 'issued'), ('company_id', '=', parent.company_id), ('qty_pending', '&gt;', 0)]"/>
                                     <field name="qty_open" column_invisible="parent.state != 'draft'"/>
                                     <field name="uom_id" groups="uom.group_uom" optional="hide"/>
-                                    <field name="kind"/>
-                                    <field name="product_id" readonly="kind != 'finished'" required="kind == 'finished'"/>
+                                    <field name="kind" width="160px"/>
+                                    <field name="product_id" width="115px" readonly="kind != 'finished'" required="kind == 'finished'"/>
                                     <field name="lot_name" groups="stock.group_production_lot" readonly="kind != 'finished'"
                                            optional="show"/>
-                                    <field name="qty_done" readonly="kind == 'component'"/>
-                                    <field name="product_uom_id" groups="uom.group_uom" optional="show"/>
+                                    <field name="qty_done" readonly="kind == 'component'" invisible="kind == 'component'"/>
+                                    <field name="product_uom_id" groups="uom.group_uom" optional="show" width="50px"/>
                                     <field name="qty_used" readonly="kind == 'same'"/>
                                     <field name="qty_loss"/>
                                     <field name="nature" optional="hide"/>
-                                    <field name="charge_rate" optional="show"/>
-                                    <field name="charge_amount" optional="show" sum="Total"/>
+                                    <field name="charge_rate" optional="show" width="75px" invisible="kind == 'component'"/>
+                                    <field name="charge_amount" optional="show" sum="Total" invisible="kind == 'component'"/>
                                 </tree>
                             </field>
                             <p class="text-muted" invisible="state != 'draft'">
                                 Material used plus loss is taken off the challan. If several materials went into one finished
-                                product, enter the product on one line and mark the others "Used in a product on another line".
+                                product, enter the product on one line and mark the others "Used in another product".
                             </p>
                         </page>
                         <page string="Notes" name="notes">

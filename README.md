@@ -80,6 +80,9 @@ contains an install ID, the Odoo address, company names and country, Odoo and ap
 record counts for this app and an alert contact if you entered one. Never job workers, products, quantities, challans or amounts.
 Turn it off on the same screen. Each administrator gets one to-do per new version, removed after the upgrade.
 
+After an install or upgrade from Apps, an administrator is asked once for an email or phone number for update alerts and
+set-up help. *Skip* sends nothing and is not asked again.
+
 ## Help
 
 hello@scidecs.com, WhatsApp +91 80951 95951, www.scidecs.com/contact

@@ -16,7 +16,7 @@ class JobWorkReceipt(models.Model):
     _check_company_auto = True
 
     name = fields.Char(string="Reference", readonly=True, copy=False, index=True)
-    state = fields.Selection([("draft", "Draft"), ("done", "Done"), ("cancel", "Cancelled")], default="draft",
+    state = fields.Selection([("draft", "Draft"), ("done", "Done"), ("cancel", "Cancelled")], string="Status", default="draft",
                              required=True, readonly=True, copy=False, index=True, tracking=True)
     operation = fields.Selection([
         ("receive", "Received back"),
@@ -266,7 +266,7 @@ class JobWorkReceiptLine(models.Model):
     receipt_id = fields.Many2one("job.work.receipt", required=True, ondelete="cascade", index=True)
     company_id = fields.Many2one(related="receipt_id.company_id", store=True, index=True)
     currency_id = fields.Many2one(related="company_id.currency_id")
-    state = fields.Selection(related="receipt_id.state", store=True)
+    state = fields.Selection(related="receipt_id.state", string="Status", store=True)
     operation = fields.Selection(related="receipt_id.operation", store=True)
     job_worker_id = fields.Many2one(related="receipt_id.job_worker_id", store=True)
     date = fields.Date(related="receipt_id.date", store=True)
@@ -278,19 +278,19 @@ class JobWorkReceiptLine(models.Model):
     kind = fields.Selection([
         ("same", "Same product"),
         ("finished", "Different finished product"),
-        ("component", "Used in a product on another line"),
+        ("component", "Used in another product"),
     ], string="Came Back As", required=True, default="same")
     product_id = fields.Many2one("product.product", string="Goods Received", check_company=True,
                                  compute="_compute_product_id", store=True, readonly=False,
                                  domain=[("type", "in", STOCK_PRODUCT_TYPES)])
     product_uom_id = fields.Many2one(related="product_id.uom_id", string="Unit")
     lot_name = fields.Char(string="New Lot / Serial", help="For a finished product tracked by lot or serial number.")
-    qty_done = fields.Float(string="Quantity Received", digits=UOM_DIGITS)
+    qty_done = fields.Float(string="Received", digits=UOM_DIGITS)
     qty_used = fields.Float(string="Material Used", compute="_compute_qty_used", store=True, readonly=False, digits=UOM_DIGITS,
                             help="Quantity of the goods sent that this line accounts for, without loss.")
     qty_loss = fields.Float(string="Loss / Waste", digits=UOM_DIGITS, help="In the unit of the goods sent.")
     nature = fields.Char(string="Job Work Done", compute="_compute_defaults", store=True, readonly=False, size=70)
-    charge_rate = fields.Monetary(string="Charge per Unit", compute="_compute_defaults", store=True, readonly=False)
+    charge_rate = fields.Monetary(string="Rate", compute="_compute_defaults", store=True, readonly=False)
     charge_amount = fields.Monetary(string="Charge", compute="_compute_charge_amount", store=True)
 
     sql_constraints(locals(), (

@@ -28,7 +28,7 @@ class JobWorkChallan(models.Model):
                        help="Leave empty to number automatically. At most 16 letters, digits, / or -.")
     state = fields.Selection(
         [("draft", "Draft"), ("issued", "At Job Worker"), ("done", "Settled"), ("cancel", "Cancelled")],
-        default="draft", required=True, readonly=True, copy=False, index=True, tracking=True)
+        string="Status", default="draft", required=True, readonly=True, copy=False, index=True, tracking=True)
     company_id = fields.Many2one("res.company", required=True, default=lambda self: self.env.company, index=True)
     currency_id = fields.Many2one(related="company_id.currency_id")
     user_id = fields.Many2one("res.users", string="Responsible", default=lambda self: self.env.user, tracking=True,
@@ -300,7 +300,7 @@ class JobWorkChallanLine(models.Model):
     sequence = fields.Integer(default=10)
     company_id = fields.Many2one(related="challan_id.company_id", store=True, index=True)
     currency_id = fields.Many2one(related="company_id.currency_id")
-    state = fields.Selection(related="challan_id.state", store=True)
+    state = fields.Selection(related="challan_id.state", string="Status", store=True)
     job_worker_id = fields.Many2one(related="challan_id.job_worker_id", store=True)
     date = fields.Date(related="challan_id.date", store=True)
     product_id = fields.Many2one("product.product", required=True, check_company=True, index=True,
@@ -323,7 +323,7 @@ class JobWorkChallanLine(models.Model):
         string="Extended Until", copy=False,
         help="Only when the Commissioner extended the period: at most one more year for inputs, two for capital goods.")
     receipt_line_ids = fields.One2many("job.work.receipt.line", "challan_line_id")
-    qty_back = fields.Float(string="Accounted For", compute="_compute_progress", store=True, digits=UOM_DIGITS,
+    qty_back = fields.Float(string="Back / Used", compute="_compute_progress", store=True, digits=UOM_DIGITS,
                             help="Quantity that came back or was used in goods received or supplied.")
     qty_lost = fields.Float(string="Loss / Waste", compute="_compute_progress", store=True, digits=UOM_DIGITS)
     qty_pending = fields.Float(string="Pending", compute="_compute_progress", store=True, digits=UOM_DIGITS)

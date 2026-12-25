@@ -10,6 +10,7 @@
         <field name="binding_type">report</field>
     </record>
 
+    <!-- _display_address(True): without the name. The argument has another name in Odoo 20. -->
     <template id="report_challan_page">
         <t t-set="o" t-value="doc"/>
         <t t-call="web.external_layout">
@@ -24,13 +25,13 @@
                         <td style="width:50%">
                             <strong>Consigner</strong><br/>
                             <span t-out="doc.company_id.name"/><br/>
-                            <span t-out="'\n'.join(l for l in doc.company_id.partner_id._display_address(without_company=True).split('\n') if l.strip())" style="white-space:pre-line"/><br/>
+                            <span t-out="'\n'.join(l for l in doc.company_id.partner_id._display_address(True).split('\n') if l.strip())" style="white-space:pre-line"/><br/>
                             GSTIN: <span t-out="doc.company_id.vat or 'Not registered'"/>
                         </td>
                         <td style="width:50%">
                             <strong>Consignee (job worker)</strong><br/>
                             <span t-out="doc.job_worker_id.display_name"/><br/>
-                            <span t-out="'\n'.join(l for l in doc.job_worker_id._display_address(without_company=True).split('\n') if l.strip())" style="white-space:pre-line"/><br/>
+                            <span t-out="'\n'.join(l for l in doc.job_worker_id._display_address(True).split('\n') if l.strip())" style="white-space:pre-line"/><br/>
                             GSTIN: <span t-out="doc.worker_gstin or 'Not registered'"/>
                         </td>
                     </tr>

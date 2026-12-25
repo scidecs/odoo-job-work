@@ -202,7 +202,7 @@ class TestChallan(JobWorkCommon):
         challan = self._challan((self.yarn, 100, {"hsn_code": "5205"}), job_worker_id=self.worker2.id, note="<b>Handle</b>")
         html = self.env["ir.actions.report"]._render_qweb_html("scidecs_job_work.report_challan", challan.ids)[0].decode()
         for text in ("ORIGINAL FOR CONSIGNEE", "DUPLICATE FOR TRANSPORTER", "TRIPLICATE FOR CONSIGNER", challan.name, "5205",
-                     "29AAGCB7383J1Z4", "Kovai Finishers", "Place of supply", "Tamil Nadu", "Grey Yarn", "Authorised signatory",
+                     "29AAAAA0000A1ZY", "Kovai Finishers", "Place of supply", "Tamil Nadu", "Grey Yarn", "Authorised signatory",
                      "20,000.00", "Not registered"):
             self.assertIn(text, html)
         self.assertNotIn("<b>Handle</b>", html)
@@ -210,8 +210,8 @@ class TestChallan(JobWorkCommon):
     def test_gst_helpers(self):
         self.assertEqual(gst.fy_start(date(2027, 3, 31)), date(2026, 4, 1))
         self.assertEqual(gst.fy_label(date(2099, 5, 1)), "99-00")
-        self.assertTrue(gst.valid_gstin("29AAGCB7383J1Z4"))
-        self.assertFalse(gst.valid_gstin("29AAGCB7383J1Z"))
+        self.assertTrue(gst.valid_gstin("29AAAAA0000A1ZY"))
+        self.assertFalse(gst.valid_gstin("29AAAAA0000A1Z"))
         self.assertEqual(gst.tool_text("Yarn 40's, 2/40 (Grey) & Co", 50), "Yarn 40 s 2/40 Grey Co")
         self.assertEqual(gst.state_label(self.ka), "29-Karnataka")
         self.assertEqual(self.kg._job_work_uqc(), "KGS-KILOGRAMS")

@@ -71,7 +71,7 @@ class TestItc04(JobWorkCommon):
         self.assertEqual(rec.draft_count, 1)
         first = dict(zip(HEAD_4, rows["4"].filtered(lambda l: l.challan_id == a and l.goods_type == "Inputs")._cells()))
         self.assertEqual(first, {
-            "GSTIN of Job Worker (JW)": "29AAACW4202F1ZM", "State (in case of unregistered JW)": "", "Job Worker's Type": "Non SEZ",
+            "GSTIN of Job Worker (JW)": "29AAAAA0000B1ZW", "State (in case of unregistered JW)": "", "Job Worker's Type": "Non SEZ",
             "Challan Number": a.name, "Challan Date (dd-mm-yyyy)": "10-05-2025", "Types of Goods": "Inputs",
             "Description of Goods": "Grey Yarn", "Unique Quantity Code (UQC)": "KILOGRAMS", "Quantity": 100,
             "Taxable Value": 20000, "Supplier's Type": "Non SEZ", "Central Tax Rate (%)": 2.5, "State/UT Tax Rate (%)": 2.5,
@@ -81,7 +81,7 @@ class TestItc04(JobWorkCommon):
         inter = rows["4"].filtered(lambda l: l.challan_id == b)
         self.assertEqual((inter.worker_gstin or "", inter.worker_state, inter.rate_integrated, inter.rate_central), ("", "33-Tamil Nadu", 5, 0))
         self.assertEqual(rows["5A"]._cells(), [
-            "29AAACW4202F1ZM", "", a.name, "10-05-2025", "SDW/11", "01-06-2025", "Dyeing", "Grey Yarn", "KILOGRAMS", 40, "KILOGRAMS", 2])
+            "29AAAAA0000B1ZW", "", a.name, "10-05-2025", "SDW/11", "01-06-2025", "Dyeing", "Grey Yarn", "KILOGRAMS", 40, "KILOGRAMS", 2])
         self.assertEqual((rows["5B"].worker_state, rows["5B"].challan_no, rows["5B"].quantity), ("33-Tamil Nadu", a.name, 30))
         self.assertEqual((rows["5C"].document_no, rows["5C"].description, rows["5C"].uqc, rows["5C"].quantity),
                          ("INV/25/9", "Shirt", "UNITS", 10))

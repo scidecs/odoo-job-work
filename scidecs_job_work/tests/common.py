@@ -19,7 +19,7 @@ class JobWorkCommon(TransactionCase):
         cls.ka = env.ref("base.state_in_ka")
         cls.tn = env.ref("base.state_in_tn")
         cls.company = env["res.company"].create({
-            "name": "Job Work Test Co", "country_id": cls.india.id, "state_id": cls.ka.id, "vat": "29AAGCB7383J1Z4",
+            "name": "Job Work Test Co", "country_id": cls.india.id, "state_id": cls.ka.id, "vat": "29AAAAA0000A1ZY",
             "currency_id": env.ref("base.INR").id})
         cls.env.ref("base.INR").active = True
         cls.env.user.company_ids |= cls.company
@@ -31,7 +31,7 @@ class JobWorkCommon(TransactionCase):
             cls.warehouse = env["stock.warehouse"].create({"name": "Test WH", "code": "JWT", "company_id": cls.company.id})
         cls.stock = cls.warehouse.lot_stock_id
         cls.worker = env["res.partner"].create({
-            "name": "Shree Dyeing Works", "country_id": cls.india.id, "state_id": cls.ka.id, "vat": "29AAACW4202F1ZM"})
+            "name": "Shree Dyeing Works", "country_id": cls.india.id, "state_id": cls.ka.id, "vat": "29AAAAA0000B1ZW"})
         cls.worker2 = env["res.partner"].create({
             "name": "Kovai Finishers", "country_id": cls.india.id, "state_id": cls.tn.id})
         cls.customer = env["res.partner"].create({"name": "Retail Buyer"})

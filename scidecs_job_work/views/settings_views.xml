@@ -1,0 +1,56 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="res_config_settings_view_form_job_work" model="ir.ui.view">
+        <field name="name">res.config.settings.view.form.job.work</field>
+        <field name="model">res.config.settings</field>
+        <field name="priority" eval="85"/>
+        <field name="inherit_id" ref="base.res_config_settings_view_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//form" position="inside">
+                <app data-string="Job Work" string="Job Work" name="scidecs_job_work">
+                    <block title="ITC-04" name="job_work_itc04">
+                        <setting string="How often you file" company_dependent="1"
+                                 help="Based on aggregate turnover in the preceding financial year, rule 45(3).">
+                            <field name="job_work_frequency" widget="radio"/>
+                        </setting>
+                        <setting string="SEZ unit or developer" company_dependent="1" help="Your company, not the job worker.">
+                            <field name="job_work_sez"/>
+                        </setting>
+                        <setting string="Quantity code in Excel" company_dependent="1"
+                                 help="Use the wording that your version of the ITC-04 offline tool lists.">
+                            <field name="job_work_uqc_style"/>
+                        </setting>
+                    </block>
+                    <block title="Challans" name="job_work_challans">
+                        <setting string="Alert before the time limit" company_dependent="1"
+                                 help="The responsible person gets a to-do this many days before goods are due, and again when the limit passes.">
+                            <field name="job_work_alert_days" class="oe_inline"/> days
+                        </setting>
+                        <setting string="Number prefix" company_dependent="1" help="JW gives JW/26-27/00001. Numbering restarts every April.">
+                            <field name="job_work_prefix"/>
+                        </setting>
+                        <setting string="Service on vendor bills" company_dependent="1"
+                                 help="Its vendor taxes and expense account are used for job-work charges.">
+                            <field name="job_work_product_id"/>
+                        </setting>
+                    </block>
+                    <block title="Help" name="job_work_help">
+                        <setting string="Need help? Free consultation"
+                                 help="Set-up, opening balances at job workers, or custom work, from Scidecs, the team that builds this app.">
+                            <a href="https://www.scidecs.com/contact?source=odoo-app-job-work" target="_blank" rel="noopener"
+                               role="button" class="btn btn-primary me-2">Book a free consultation</a>
+                            <a href="mailto:hello@scidecs.com?subject=Job%20Work%20and%20ITC-04">hello@scidecs.com</a>
+                        </setting>
+                    </block>
+                </app>
+            </xpath>
+        </field>
+    </record>
+
+    <record id="action_job_work_settings" model="ir.actions.act_window">
+        <field name="name">Settings</field>
+        <field name="res_model">res.config.settings</field>
+        <field name="view_mode">form</field>
+        <field name="context">{'module': 'scidecs_job_work', 'bin_size': False}</field>
+    </record>
+</odoo>
